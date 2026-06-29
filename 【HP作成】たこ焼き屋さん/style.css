@@ -1,0 +1,340 @@
+/* --- 全般リセット・ベース設定 --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+    color: #333;
+    background-color: #2b1d16; 
+}
+
+body {
+    background-color: #fffaf0; 
+    max-width: 1200px;
+    margin: 0 auto;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* --- レイアウトコンテナ --- */
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section {
+    padding: 60px 0;
+    border-bottom: 2px dashed #e67e22;
+    background-color: #fffaf0;
+}
+
+/* --- タイトル装飾 --- */
+.section-title {
+    text-align: center;
+    font-size: 26px;
+    color: #c0392b;
+    margin-bottom: 30px;
+    font-weight: bold;
+}
+
+/* --- ヘッダー --- */
+.header {
+    background-color: #c0392b;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    position: fixed;
+    width: 100%;
+    max-width: 1200px;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.header-logo {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* ハンバーガーボタン（スマホ用） */
+.menu-btn {
+    display: block;
+    background: none;
+    border: none;
+    cursor: pointer;
+    width: 30px;
+    height: 24px;
+    position: relative;
+    z-index: 110;
+}
+
+.menu-btn span {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: #fff;
+    position: absolute;
+    left: 0;
+    transition: all 0.3s ease;
+}
+
+.menu-btn span:nth-child(1) { top: 0; }
+.menu-btn span:nth-child(2) { top: 10px; }
+.menu-btn span:nth-child(3) { top: 20px; }
+
+.menu-btn.active span:nth-child(1) { transform: translateY(10px) rotate(-45deg); }
+.menu-btn.active span:nth-child(2) { opacity: 0; }
+.menu-btn.active span:nth-child(3) { transform: translateY(-10px) rotate(45deg); }
+
+.nav {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 30%;
+    height: 100vh;
+    background-color: rgba(192, 57, 43, 0.98);
+    padding-top: 80px;
+    transition: right 0.3s ease;
+}
+
+.nav.active { right: 0; }
+/* --- ナビゲーションのホバーアニメーション設定 --- */
+
+/* PCとスマホ両方で位置がずれないように親要素に指定 */
+.nav ul li {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+    position: relative;
+}
+
+.nav ul li a {
+    font-size: 18px;
+    font-weight: bold;
+    color: #fff;
+    display: inline-block;
+    position: relative;
+    padding-left: 20px; 
+    cursor: pointer;
+}
+
+/* アニメーションの仕掛け（四角形と下線） */
+.nav ul li a::before,
+.nav ul li a::after {
+    position: absolute;
+    content: '';
+    background: #f1c40f; /* たこ焼きのソースに映える黄色（お好みで元の #01558d にしてもOK） */
+    transition: all .2s;
+}
+
+
+/* 伸びるアニメーション */
+/* 初期状態：左側にある小さな四角形 */
+.nav ul li a::before {
+    top: calc(50% - 5px);
+    left: 0;
+    width: 10px;
+    height: 10px;
+    transition-delay: .2s;
+}
+
+/* 初期状態：下に隠れている幅0の線 */
+.nav ul li a::after {
+    top: 100%;
+    left: 10px;
+    width: 0;
+    height: 2px;
+    transition-delay: 0s;
+}
+
+/* ホバー時：四角形が下に潰れながら降りていく */
+.nav ul li a:hover::before {
+    top: 100%;
+    height: 2px;
+    transition-delay: 0s;
+}
+
+/* ホバー時：下線がスッと右に伸びていく */
+.nav ul li a:hover::after {
+    width: 100%;
+    transition-delay: .2s;
+}
+
+
+/* -----------------------------------------
+   PC向け（画面幅768px以上）の微調整
+-------------------------------------------- */
+@media (min-width: 768px) {
+    .nav ul li {
+        margin: 0 0 0 30px; /* PCでは横並びになるので余白を調整 */
+    }
+    .nav ul li a {
+        font-size: 16px;
+    }
+}
+/* --- 【大注目】店舗紹介・インパクト画像セクション --- */
+.about-section {
+    padding-top: 54px; /* ヘッダーの被り防止 */
+    background-color: #fffaf0;
+    padding-bottom: 60px;
+    border-bottom: 2px dashed #e67e22;
+}
+
+.about-hero {
+    width: 100%;
+    overflow: hidden;
+    margin-bottom: 40px;
+    box-shadow: inset 0 -10px 10px rgba(0,0,0,0.1);
+}
+
+.about-hero-img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    display: block;
+}
+
+/* レイアウト調整（スマホ） */
+.about-flex {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.about-img-box img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.img-placeholder {
+    width: 100%;
+    height: 220px;
+    background-color: #ddd;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #666;
+    border-radius: 8px;
+}
+
+.about-text-box h3 {
+    color: #e67e22;
+    font-size: 20px;
+    margin-bottom: 15px;
+    line-height: 1.4;
+}
+
+.about-text-box p {
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 15px;
+    color: #444;
+}
+
+/* --- メニュー（Menu） --- */
+.menu-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 25px;
+}
+
+.menu-item {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.menu-img-placeholder {
+    width: 100%;
+    height: 160px;
+    background-color: #eee;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #888;
+    border-radius: 4px;
+    margin-bottom: 12px;
+}
+
+.menu-item h3 { font-size: 18px; margin-bottom: 5px; }
+.price { color: #c0392b; font-weight: bold; font-size: 16px; margin-bottom: 10px; }
+.menu-item p { font-size: 14px; line-height: 1.5; color: #555; }
+
+/* --- アクセス（Access） --- */
+.map-placeholder {
+    width: 100%;
+    height: 240px;
+    background-color: #ddd;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #666;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.access-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.access-table th, .access-table td { padding: 12px 8px; border-bottom: 1px solid #ddd; text-align: left; }
+.access-table th { background-color: #f1c40f; color: #333; width: 25%; white-space: nowrap; border-radius: 4px; }
+
+/* --- お問い合わせ（Contact） --- */
+.contact-lead { text-align: center; font-size: 15px; line-height: 1.6; margin-bottom: 25px; }
+.contact-tel { text-align: center; }
+.btn-tel { display: inline-block; background-color: #27ae60; color: #fff; padding: 15px 30px; font-size: 18px; font-weight: bold; border-radius: 50px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+
+/* --- フッター --- */
+.footer { background-color: #2c3e50; color: #fff; text-align: center; padding: 40px 20px; }
+.sns-links { margin-bottom: 20px; }
+.sns-icon { display: inline-block; margin: 0 10px; background-color: #fff; color: #2c3e50; padding: 8px 15px; border-radius: 20px; font-size: 14px; font-weight: bold; }
+.copyright { font-size: 12px; color: #bdc3c7; }
+
+/* -----------------------------------------
+   PC・タブレット向け（画面幅768px以上）
+-------------------------------------------- */
+@media (min-width: 768px) {
+    .menu-btn { display: none; }
+    .nav { position: static; width: auto; height: auto; background: none; padding-top: 0; }
+    .nav ul { flex-direction: row; display: flex; }
+    .nav ul li { margin: 0 0 0 25px; }
+    .nav ul li a { font-size: 16px; }
+
+    /* PCではドアップ画像を横長に綺麗に見せるための高さ調整 */
+    .about-hero {
+        height: 480px;
+    }
+    .about-hero-img {
+        width: 100%;
+        height: 100%;
+        object-position: center 35%; /* たこ焼きが一番綺麗に見える位置に調整 */
+    }
+
+    /* 横並びレイアウト（ご提示いただいたイメージ通り） */
+    .about-flex {
+        flex-direction: row;
+        align-items: center;
+        gap: 50px;
+        margin-top: 20px;
+    }
+    .about-img-box, .about-text-box {
+        flex: 1;
+    }
+    
+    .menu-grid { grid-template-columns: repeat(3, 1fr); }
+    .access-info { display: flex; gap: 40px; }
+    .access-map, .access-table { flex: 1; }
+}
